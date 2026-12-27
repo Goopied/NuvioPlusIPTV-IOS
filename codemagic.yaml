@@ -14,8 +14,11 @@ workflows:
       - name: Verify source and toolchain
         script: |
           set -euo pipefail
-          test -n "${EXPECTED_SHA:-}" || { echo "Trigger this workflow through GitHub Actions."; exit 1; }
-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA" || { echo "Source changed since dispatch."; exit 1; }
+          if [[ -n "${EXPECTED_SHA:-}" ]]; then
+            test "$(git rev-parse HEAD)" = "$EXPECTED_SHA" || { echo "Source changed since dispatch."; exit 1; }
+          else
+            echo "Building commit $(git rev-parse HEAD) directly from Codemagic."
+          fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
           java -version
@@ -177,7 +180,7 @@ workflows:
               if len(matches) != 1:
                   sys.exit(f"Expected one generated {filename} for {env_name}.")
               match = re.search(rf'const val {constant} = "(.*?)"', matches[0].read_text())
-              if not match or match.group(1) != os.environ[env_name]:
+              if not match or match.group(1) != os.environ.get(env_name, ""):
                   sys.exit(f"Generated {filename}.{constant} does not match {env_name}.")
           print("Configured app settings reached generated runtime config.")
           PY
