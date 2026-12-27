@@ -1,5 +1,6 @@
 package com.nuvio.app.features.p2p
 
+import com.nuvio.app.core.build.AppFeaturePolicy
 import com.nuvio.app.core.storage.ProfileScopedKey
 import platform.Foundation.NSUserDefaults
 
@@ -11,10 +12,10 @@ internal actual object P2pSettingsStorage {
     private const val cacheSizeKey = "cache_size"
 
     actual fun loadP2pEnabled(): Boolean? =
-        loadBoolean(p2pEnabledKey)
+        if (!AppFeaturePolicy.p2pEnabled) false else loadBoolean(p2pEnabledKey)
 
     actual fun saveP2pEnabled(enabled: Boolean) {
-        saveBoolean(p2pEnabledKey, enabled)
+        saveBoolean(p2pEnabledKey, if (AppFeaturePolicy.p2pEnabled) enabled else false)
     }
 
     actual fun loadEnableUpload(): Boolean? =

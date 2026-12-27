@@ -170,7 +170,7 @@ jobs:
           echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
 
-      - name: Prepare the pinned Nuvio Engine framework
+      - name: Prepare the pinned Nuvio Usenet headers
         run: ./scripts/prepare-ios-dependencies.sh
 
       - name: Resolve pinned Xcode packages
@@ -312,6 +312,7 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/ios-derived-data" \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
           python3 - <<'PY'
           from pathlib import Path
@@ -389,6 +390,8 @@ jobs:
             [ "$version" = "$EXPECTED_VERSION" ] || { echo "::error::Unexpected bundle version."; exit 1; }
             actual=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$bundle/Info.plist")
             [ "$actual" = "$EXPECTED_BUILD" ] || { echo "::error::Unexpected bundle build number."; exit 1; }
+            min_os=$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$bundle/Info.plist")
+            [ "$min_os" = "15.0" ] || { echo "::error::Unexpected MinimumOSVersion: $min_os"; exit 1; }
           done
           widget_bundle_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$widget/Info.plist")
           [ "$widget_bundle_id" = "com.nuvio.iptv.app.DownloadsWidgetExtension" ] || { echo "::error::Unexpected widget bundle ID."; exit 1; }

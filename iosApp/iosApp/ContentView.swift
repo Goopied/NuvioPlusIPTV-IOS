@@ -450,6 +450,7 @@ enum NuvioAppTab: String, CaseIterable, Hashable {
     }
 }
 
+@available(iOS 16.0, *)
 private enum NuvioNativeTabIcon {
     private static let legacyStaticIconSize = CGSize(width: 25, height: 25)
 
@@ -1239,6 +1240,15 @@ private struct CalendarViewModeButton: View {
 
 private extension View {
     @ViewBuilder
+    func nuvioPersistentSystemOverlaysHidden(_ hidden: Bool) -> some View {
+        if #available(iOS 16.0, *) {
+            persistentSystemOverlays(hidden ? .hidden : .automatic)
+        } else {
+            self
+        }
+    }
+
+    @ViewBuilder
     func verticalBarDisabled(_ disabled: Bool) -> some View {
         if #available(iOS 27.1, *) {
             // Vary the modifier value, not the enclosing SwiftUI branch: the
@@ -1799,7 +1809,7 @@ struct ContentView: View {
                     .allowsHitTesting(systemUI.pictureInPictureMessage == nil)
             }
         }
-        .persistentSystemOverlays(systemUI.isPlayerImmersive ? .hidden : .automatic)
+        .nuvioPersistentSystemOverlaysHidden(systemUI.isPlayerImmersive)
         .statusBarHidden(systemUI.isPlayerImmersive)
         .overlay {
             if let message = systemUI.pictureInPictureMessage {

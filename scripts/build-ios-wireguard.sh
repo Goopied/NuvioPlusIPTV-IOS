@@ -25,7 +25,7 @@ fi
 
 sdk="$(xcrun --sdk "$SDK_NAME" --show-sdk-path)"
 clang="$(xcrun --sdk "$SDK_NAME" --find clang)"
-minimum="${IPHONEOS_DEPLOYMENT_TARGET:-16.1}"
+minimum="${IPHONEOS_DEPLOYMENT_TARGET:-15.0}"
 case "$SDK_NAME" in
     iphoneos*) target="arm64-apple-ios${minimum}" ;;
     iphonesimulator*) target="arm64-apple-ios${minimum}-simulator" ;;

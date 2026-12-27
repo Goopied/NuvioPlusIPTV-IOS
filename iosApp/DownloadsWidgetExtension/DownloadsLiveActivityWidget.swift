@@ -1,7 +1,11 @@
+#if canImport(ActivityKit) && os(iOS) && !targetEnvironment(macCatalyst)
 import ActivityKit
+#endif
 import SwiftUI
 import WidgetKit
 
+#if canImport(ActivityKit) && os(iOS) && !targetEnvironment(macCatalyst)
+@available(iOSApplicationExtension 16.1, *)
 struct DownloadsLiveActivityAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
         let status: String
@@ -188,6 +192,7 @@ private struct DownloadActivityLockScreenView: View {
         ]
     }
 }
+#endif
 
 private struct AccentGlyphView: View {
     var body: some View {

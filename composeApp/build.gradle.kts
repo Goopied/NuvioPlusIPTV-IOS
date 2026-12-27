@@ -362,9 +362,6 @@ val iosDistributionSourceDir = if (iosDistribution == "full") {
     "src/iosAppStore/kotlin"
 }
 val iosFrameworkBundleId = "com.nuvio.media"
-val nuvioEngineAppleFramework = rootProject.file(
-    "build/ios-dependencies/nuvio-engine/platform/apple/NuvioEngine.xcframework"
-)
 val nuvioUsenetAppleFramework = rootProject.file(
     "build/ios-dependencies/nuvio-usenet/NuvioUsenet.xcframework"
 )
@@ -567,13 +564,12 @@ kotlin {
     )
 
     iosTargets.forEach { iosTarget ->
-        val nuvioEngineSlice = if (iosTarget.name == "iosArm64") {
+        val iosSlice = if (iosTarget.name == "iosArm64") {
             "ios-arm64"
         } else {
             "ios-arm64_x86_64-simulator"
         }
-        val nuvioEngineSliceDirectory = nuvioEngineAppleFramework.resolve(nuvioEngineSlice)
-        val nuvioUsenetSliceDirectory = nuvioUsenetAppleFramework.resolve(nuvioEngineSlice)
+        val nuvioUsenetSliceDirectory = nuvioUsenetAppleFramework.resolve(iosSlice)
         iosTarget.compilations.getByName("main") {
             cinterops {
                 create("sqlite3") {
@@ -589,14 +585,6 @@ kotlin {
                     compilerOpts("-I${project.projectDir}/src/nativeInterop/cinterop")
                 }
                 if (iosDistribution == "full") {
-                    check(nuvioEngineSliceDirectory.resolve("libCNuvioEngine.a").isFile) {
-                        "Build the local Nuvio Engine Apple XCFramework before compiling iOS Full."
-                    }
-                    create("nuvioengine") {
-                        defFile(project.file("src/nativeInterop/cinterop/nuvioengine.def"))
-                        compilerOpts("-I${nuvioEngineSliceDirectory.resolve("Headers").absolutePath}")
-                        extraOpts("-libraryPath", nuvioEngineSliceDirectory.absolutePath)
-                    }
                     check(nuvioUsenetSliceDirectory.resolve("libnuvio_usenet.a").isFile) {
                         "Prepare the pinned Nuvio Usenet XCFramework before compiling iOS Full."
                     }

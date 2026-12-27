@@ -68,6 +68,7 @@ final class VpnBackgroundPlaybackTests: XCTestCase {
 }
 
 
+@available(iOS 16.0, *)
 @MainActor
 final class HostedPlayerNavigationTests: XCTestCase {
     func testPlayerHostRemainsAcrossTabNavigationAndClosesExplicitly() {

@@ -141,6 +141,7 @@ private final class RecordingPlayerFactory: NSObject, NuvioPlayerBridgeCreator {
     }
 }
 
+@available(iOS 16.0, *)
 @MainActor
 final class ProfileRootNavigationTests: XCTestCase {
     func testRootTabsKeepSportsAndProfileVisible() {
