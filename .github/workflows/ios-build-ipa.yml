@@ -35,11 +35,11 @@ on:
       IOS_GRADLE_CACHE_KEY:
         required: false
       NUVIO_BACKEND_URL:
-        required: true
+        required: false
       NUVIO_BACKEND_KEY:
-        required: true
+        required: false
       LIVETV_APP_KEY:
-        required: true
+        required: false
       TRAKT_CLIENT_ID:
         required: false
       SIMKL_CLIENT_ID:
@@ -283,8 +283,7 @@ jobs:
           set -euo pipefail
           for name in NUVIO_SUPABASE_URL NUVIO_SUPABASE_ANON_KEY LIVETV_APP_KEY; do
             if [ -z "${!name:-}" ]; then
-              echo "::error::Required app setting $name is empty. Configure the matching repository secret."
-              exit 1
+              echo "::notice::Optional app setting $name is empty; building without it."
             fi
           done
           if [[ -n "$CACHE_KEY_ID" ]]; then

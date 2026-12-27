@@ -35,11 +35,13 @@ object SupabaseProvider {
     @OptIn(SupabaseInternal::class)
     private fun createClient(): SupabaseClient {
         val configuration = ServerConfigurationRepository.active.value
+        val effectiveUrl = configuration.backendUrl.ifBlank { DISABLED_BACKEND_URL }
+        val effectiveKey = configuration.publishableKey.ifBlank { DISABLED_BACKEND_KEY }
         val userAgent = "NuvioMobile/${AppVersionConfig.VERSION_NAME.ifBlank { "dev" }}"
         lateinit var client: SupabaseClient
         client = createSupabaseClient(
-            supabaseUrl = configuration.backendUrl,
-            supabaseKey = configuration.publishableKey,
+            supabaseUrl = effectiveUrl,
+            supabaseKey = effectiveKey,
         ) {
             httpConfig {
                 install(BackendRateLimitPlugin) {
@@ -115,7 +117,7 @@ object SupabaseProvider {
             install(Functions)
             install(Storage)
             install(Realtime) {
-                customUrl = SupabaseEndpointConfig.realtimeUrl(configuration.backendUrl)
+                customUrl = SupabaseEndpointConfig.realtimeUrl(effectiveUrl)
                 reconnectDelay = 3.seconds
                 websocketFactory = RealtimeSocketFactory { url ->
                     KtorRealtimeWebsocketFactory(client.httpClient.httpClient).create(url)
@@ -134,4 +136,7 @@ object SupabaseProvider {
         }
         previous?.close()
     }
+
+    private const val DISABLED_BACKEND_URL = "https://disabled.invalid"
+    private const val DISABLED_BACKEND_KEY = "disabled"
 }

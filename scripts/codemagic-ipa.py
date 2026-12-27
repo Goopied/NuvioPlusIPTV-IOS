@@ -54,7 +54,7 @@ app_keys = ["NUVIO_BACKEND_URL","NUVIO_BACKEND_KEY","LIVETV_APP_KEY","TRAKT_CLIE
 app_config = {key: os.environ.get(key, "") for key in app_keys}
 for key in app_keys[:3]:
     if not app_config[key]:
-        sys.exit(f"Required GitHub app configuration {key} is missing.")
+        print(f"Optional app configuration {key} is unset; building with empty default.")
 
 try:
     result = request(f"/api/v3/apps/{app}/builds", {

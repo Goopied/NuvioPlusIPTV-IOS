@@ -99,8 +99,7 @@ workflows:
           set -euo pipefail
           for name in NUVIO_SUPABASE_URL NUVIO_SUPABASE_ANON_KEY LIVETV_APP_KEY; do
             if [ -z "${!name:-}" ]; then
-              echo "::error::Required app setting $name is empty. Configure the matching repository secret."
-              exit 1
+              echo "::notice::Optional app setting $name is empty; building without it."
             fi
           done
           python3 - <<'PY'
