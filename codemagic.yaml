@@ -117,7 +117,7 @@ workflows:
           values = {
               # Kotlin/Native links in the Gradle daemon. Release matches upstream's heap ceiling.
               "org.gradle.jvmargs": f"-Xmx{gradle_heap} -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m",
-              "kotlin.daemon.jvmargs": "-Xmx2048M",
+                          "kotlin.daemon.jvmargs": "-Xmx4g -XX:MaxMetaspaceSize=1024m",
               "org.gradle.workers.max": "1",
           }
           if is_release:
@@ -148,7 +148,7 @@ workflows:
             ) &
             monitor_pid=$!
             trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
-            ./gradlew --console=plain :composeApp:linkReleaseFrameworkIosArm64
+                      ./gradlew --no-daemon --console=plain -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m" :composeApp:linkReleaseFrameworkIosArm64
           fi
           xcodebuild -quiet \
             -jobs 2 \
