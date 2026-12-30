@@ -1,6 +1,6 @@
 <div align="center">
 
-# Nuvio + IPTV for iOS
+# Nuvio + IPTV for iOS15 (Backported)
 
 **The iOS app in this repository combines Nuvio's media library with personal IPTV sources, Live TV, Sports, Calendar, On Demand, downloads, and recordings. It is a Kotlin Multiplatform fork of [Nuvio Mobile](https://github.com/NuvioMedia/NuvioMobile).**
 
